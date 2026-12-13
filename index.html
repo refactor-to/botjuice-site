@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>botjuice: guardrails and a done-gate for Claude Code agents</title>
+  <meta name="description" content="botjuice is a Claude Code plugin and CLI that keeps coding agents in their own worktrees and lets nothing reach main until your checks and your repo's own tests pass. Runs locally. MIT licensed.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1a2a" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="botjuice">
+  <meta property="og:title" content="botjuice: guardrails and a done-gate for Claude Code agents">
+  <meta property="og:description" content="Each task in its own worktree, destructive commands refused, and nothing reaches main until your checks and your repo's own tests pass. A local Claude Code plugin and CLI.">
+  <!-- OWNER: confirm the published URL. This assumes the repo refactor-to/botjuice-site with GitHub Pages on main / root. -->
+  <meta property="og:url" content="https://refactor-to.github.io/botjuice-site/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='1' width='18' height='30' rx='9' fill='%2315233a'/%3E%3Ccircle cx='16' cy='10' r='5' fill='%23533a3a'/%3E%3Ccircle cx='16' cy='22' r='5' fill='%2336d17f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top" aria-label="botjuice, back to top">botjuice</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it does</a></li>
+          <li><a href="#flow">How a task flows</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">botjuice</h1>
+        <p class="lede">A Claude Code plugin and command-line tool that makes coding agents work safely and finish properly: each task runs in its own worktree, and nothing reaches main until your checks pass.</p>
+        <p class="actions">
+          <a class="button primary" href="#install">Install botjuice</a>
+          <a class="button" href="#flow">See how a task flows</a>
+        </p>
+      </div>
+
+      <figure class="track-figure">
+        <svg class="track" viewBox="0 0 960 240" role="img" aria-labelledby="track-title track-desc">
+          <title id="track-title">A task's route to main</title>
+          <desc id="track-desc">A railway-style diagram. Work leaves the main line onto a siding, the worktree. On the siding the checks are agreed and locked, then the agent works. A signal before the junction stays red until the checks pass, then turns green, and the work joins main once the repo's gates pass.</desc>
+
+          <path class="sleepers" d="M0 190 H960" />
+          <path class="sleepers" d="M120 190 C200 190 200 80 280 80 H660 C740 80 740 190 820 190" />
+          <path class="rail rail-main" d="M0 190 H960" />
+          <path class="rail rail-siding" d="M120 190 C200 190 200 80 280 80 H660 C740 80 740 190 820 190" />
+
+          <g class="station">
+            <circle cx="350" cy="80" r="7" />
+            <text x="350" y="118" text-anchor="middle">checks agreed, locked</text>
+          </g>
+          <g class="station">
+            <circle cx="520" cy="80" r="7" />
+            <text x="520" y="118" text-anchor="middle">agent works</text>
+          </g>
+
+          <g class="signal">
+            <path class="mast" d="M632 72 V58" />
+            <rect class="head" x="618" y="6" width="28" height="54" rx="14" />
+            <circle class="lamp lamp-red" cx="632" cy="21" r="8" />
+            <circle class="lamp lamp-green" cx="632" cy="45" r="8" />
+            <text class="signal-label" x="656" y="30">checks pass?</text>
+          </g>
+
+          <g class="junction">
+            <circle cx="820" cy="190" r="7" />
+            <text x="820" y="226" text-anchor="middle">repo's gates pass</text>
+          </g>
+
+          <text class="line-label" x="16" y="226">main</text>
+          <text class="line-label" x="210" y="66">worktree</text>
+
+          <g class="token token-moving">
+            <rect x="-20" y="-9" width="40" height="18" rx="5" />
+            <animateMotion dur="6.5s" begin="0s" fill="freeze" calcMode="linear"
+              keyTimes="0;0.45;0.68;1" keyPoints="0;0.62;0.62;1" rotate="auto"
+              path="M20 190 H120 C200 190 200 80 280 80 H660 C740 80 740 190 820 190 H930" />
+          </g>
+          <g class="token token-static" transform="translate(900 190)">
+            <rect x="-20" y="-9" width="40" height="18" rx="5" />
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="who" aria-labelledby="who-title">
+      <div class="wrap measure">
+        <h2 id="who-title">Who it's for</h2>
+        <p>Developers who run Claude Code agents on real repositories, one agent at a time or several in parallel. If an agent has ever committed to main, deleted the wrong folder, or called a task finished while the tests were red, botjuice is built for that.</p>
+        <p>It works next to Claude Code's own features, such as worktrees and PR review, and leaves alone what Claude Code already does.</p>
+      </div>
+    </section>
+
+    <section class="what" id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <h2 id="what-title">What it does</h2>
+        <ul class="capabilities">
+          <li>
+            <h3>Agents work in worktrees, not on main</h3>
+            <p>An agent editing your main checkout mixes its half-done work with yours and with every other agent's. botjuice refuses edits to tracked files on main, so each task happens in its own git worktree, and background agents started from main must run in one too. Git-ignored files stay editable.</p>
+          </li>
+          <li>
+            <h3>Destructive commands are refused</h3>
+            <p>One force push or mass delete can wipe out hours of work. botjuice refuses force pushes, mass <code>rm -rf</code>, <code>git clean -f</code>, destructive SQL, and edits to auth and <code>.env</code> files before they run. It also refuses writes to git config keys that every worktree shares.</p>
+          </li>
+          <li>
+            <h3>Main moves only through the delivery lane</h3>
+            <p>An agent's &ldquo;done&rdquo; can still break the build, and two agents merging at once can trample each other. Delivery rebases the branch onto the latest main, takes a merge lock so one delivery merges at a time, runs your repo's own lint and tests, and fast-forwards main only when they pass. An agent can't pile new edits onto a branch that hasn't been delivered.</p>
+          </li>
+          <li>
+            <h3>Checks on every commit</h3>
+            <p>Bugs, swallowed errors and security slips are cheapest to stop before they're committed. A git pre-commit hook runs a focused set of checks on what you commit and blocks commits straight to main. Because git runs it, it holds for every agent and for you, not only for Claude Code.</p>
+          </li>
+          <li class="is-new">
+            <h3>Checks you agree on, locked before work starts <span class="badge">New</span></h3>
+            <p>An agent can declare victory early, or quietly weaken the test that proves it wrong. Before work starts, you agree the checks the task must pass and confirm them yourself. Each is proven to fail first, a change to any of them afterwards fails the task, and the agent can't stop until every check passes. Recipes package this for common jobs: fix a bug, fix a flaky test, upgrade a dependency, refactor safely.</p>
+            <!-- OWNER: confirm the wording. pact's README (known hole 3) says a change to a locked check is caught by hash at verify and fails the task; it is not prevented. This copy says that, rather than "the agent can't edit them". -->
+          </li>
+          <li>
+            <h3>Fits your stack and your machine</h3>
+            <p>Setup that works on one stack quietly breaks on another. Stack profiles hold what botjuice knows about Node, Effect-TS, Laravel with Inertia, and Laravel with Rust. <code>bj doctor</code> checks your machine against what your repos need and prints the command that fixes each problem. <code>bj ci</code> sets up CI that fits the stack and classifies a red build before anyone re-runs it.</p>
+          </li>
+        </ul>
+
+        <div class="also measure">
+          <h3>Also included</h3>
+          <p>Full test suites, type checks and builds queue for a turn on the machine, so parallel agents don't overload it; single test files never wait. Dev servers and watchers a session started in its worktree are stopped when the session ends. Skills for brainstorming and writing plans, and a design layer that checks UI work against your project's own design rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <h2 id="flow-title">How a task flows</h2>
+        <ol class="route">
+          <li>
+            <span class="lamp-marker" aria-hidden="true">1</span>
+            <h3>Agree the checks</h3>
+            <p>Before any code changes, you settle what done means: checks that fail now and must pass at the end, and the tests that already pass and must keep passing. You confirm them, and they're locked.</p>
+          </li>
+          <li>
+            <span class="lamp-marker" aria-hidden="true">2</span>
+            <h3>The agent works in isolation</h3>
+            <p>The task gets its own worktree. Your main checkout stays untouched, and destructive commands are refused.</p>
+          </li>
+          <li>
+            <span class="lamp-marker" aria-hidden="true">3</span>
+            <h3>Done means the checks pass</h3>
+            <p>When the agent tries to stop, the checks run. If one fails, the agent is told what failed and keeps working.</p>
+          </li>
+          <li class="clear">
+            <span class="lamp-marker" aria-hidden="true">4</span>
+            <h3>Main moves only on green</h3>
+            <p>Delivery rebases onto main, waits for the merge lock, runs your repo's lint and tests, and fast-forwards main only when they pass.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap measure">
+        <h2 id="install-title">Install and start</h2>
+
+        <p class="notice">The botjuice repository is private for now and opens publicly soon. Until then, the install below works only for accounts with access to it.</p>
+        <!-- OWNER: confirm the date or condition for opening refactor-to/botjuice, then remove the notice above and link the repo here. -->
+
+        <ol class="steps">
+          <li>
+            <p>In Claude Code, add the marketplace and install the plugin:</p>
+            <pre tabindex="0"><code>/plugin marketplace add refactor-to/botjuice
+/plugin install botjuice@botjuice</code></pre>
+            <p>That is all an existing repo needs. The worktree guard, the destructive-command blocks, agent isolation and the skills are on from your next session, and <code>bj</code> is on the PATH in every Claude Code session.</p>
+          </li>
+          <li>
+            <p>Optionally, add the git pre-commit checks, the local delivery lane and CI templates to a repo:</p>
+            <pre tabindex="0"><code>botjuice bootstrap init</code></pre>
+            <!-- OWNER: confirm this is the command a new user should run. botjuice's README says `botjuice bootstrap init` while its design section says `bj` is what the plugin puts on the PATH, and also mentions `bootstrap-repo.sh`. -->
+          </li>
+          <li>
+            <p>Check that your machine has what your repos need:</p>
+            <pre tabindex="0"><code>bj doctor</code></pre>
+          </li>
+          <li>
+            <p>Start a Claude Code session in your repo and ask for a change. The work happens in a worktree; when it's committed, it reaches main through the delivery lane.</p>
+          </li>
+        </ol>
+        <!-- OWNER: confirm the minimum Claude Code and Node versions, if any, and add them here. -->
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap measure">
+        <h2 id="faq-title">Questions</h2>
+        <dl>
+          <dt>Does it need a server or an account?</dt>
+          <dd>No. botjuice is a Claude Code plugin and a command-line tool that run on your machine, keeping their state in local SQLite. There is no hosted service and nothing to sign up for.</dd>
+
+          <dt>Does it work with my stack?</dt>
+          <dd>The guards act on git and shell commands, so they work in any repository, and the delivery lane runs your repo's own lint and tests, whatever they are. Stack profiles add deeper setup for Node, Effect-TS, Laravel with Inertia, and Laravel with Rust.</dd>
+
+          <dt>Does it work with agents other than Claude Code?</dt>
+          <dd>Partly. The plugin's guards are Claude Code hooks, which Codex, Gemini, Copilot and Cursor don't run. For those agents the git pre-commit hook and CI are what holds: main still can't be committed to directly.</dd>
+
+          <dt>Can I switch parts off?</dt>
+          <dd>Yes. Every guard is an option under <kbd>/plugin</kbd>, then botjuice, then Configure. The worktree guard, the destructive-command blocks, the git config guard and agent isolation start on; the delivery-lane check is on only in repos set up with the bootstrap; the session briefing starts off. The bootstrap itself is optional.</dd>
+
+          <dt>What's the license?</dt>
+          <dd>MIT.</dd>
+          <!-- OWNER: confirm. LICENSE and .claude-plugin/plugin.json say MIT, but the License section of botjuice's README still says "Private." Update the README before the repo opens. -->
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>botjuice is released under the MIT License.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
