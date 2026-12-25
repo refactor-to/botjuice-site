@@ -10,23 +10,11 @@ no JavaScript, no external fonts or trackers.
 
 Then open http://localhost:8765/ and stop the server with Ctrl-C.
 
-Open `index.html` and search for `OWNER: confirm` before publishing: each of those
-comments marks a fact to check.
+## Publishing
 
-## Publish on GitHub Pages
-
-1. Create the public repository `refactor-to/botjuice-site` on GitHub, empty
-   (no README, license or .gitignore).
-2. Push `main`:
-
-       git remote add origin git@github.com:refactor-to/botjuice-site.git
-       git push -u origin main
-
-3. On GitHub, open the repository's Settings, then Pages. Under "Build and
-   deployment", set Source to "Deploy from a branch", choose branch `main` and
-   folder `/ (root)`, and save.
-4. After the first deployment finishes, the site is at
-   https://refactor-to.github.io/botjuice-site/.
+The site is served by GitHub Pages from `main` (root) of
+`refactor-to/botjuice-site` at https://botjuice.dev/. The `CNAME` file holds the
+custom domain; DNS for botjuice.dev is at Namecheap. Pushing `main` publishes.
 
 The `.nojekyll` file tells GitHub Pages to serve the files as they are, without
 running Jekyll.
