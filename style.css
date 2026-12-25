@@ -1,49 +1,37 @@
-/* botjuice site. Signal-box palette: enamel ground, navy ink, signal lamps.
-   System fonts only: DIN-family display (Bahnschrift on Windows), a book serif for reading. */
+/* botjuice site. The botjuice brand: amber robot mark on a dark neutral ground,
+   Fraunces for display, Source Sans 3 for text, JetBrains Mono for code (self-hosted in fonts/). */
+
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 
 :root {
-  --ground: #eef2f3;
-  --surface: #ffffff;
-  --ink: #15233a;
-  --ink-soft: #3f4d63;
-  --line: #2f5d8a;
-  --sleeper: #c9d3dc;
-  --red: #b42318;
-  --red-dim: #e7c9c6;
-  --green: #17704a;
-  --green-lamp: #1f9d63;
-  --amber: #8a5200;
-  --amber-ground: #fbefd6;
-  --focus: #2f5d8a;
-  --code-ground: #e1e8ee;
+  color-scheme: dark;
+  --ground: #232425;
+  --surface: #37383a;
+  --ink: #f8f8fa;
+  --ink-soft: #d6d7da;
+  --line: #d8b984;
+  --sleeper: #4c4d51;
+  --red: #e7ada7;
+  --red-dim: #321e1c;
+  --green: #74b076;
+  --green-lamp: #74b076;
+  --amber: #e2a336;
+  --amber-ground: #2d220f;
+  --action: #825b00;
+  --action-hover: #654703;
+  --focus: #d8b984;
+  --code-ground: #111212;
 
-  --display: "DIN Alternate", "DIN Next", Bahnschrift, "D-DIN", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --display-condensed: "DIN Condensed", Bahnschrift, "D-DIN Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --text: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --display: Fraunces, ui-serif, Georgia, serif;
+  --display-condensed: Fraunces, ui-serif, Georgia, serif;
+  --text: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
   --measure: 38rem;
   --wrap: 72rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #0f1a2a;
-    --surface: #16243a;
-    --ink: #e6ebf2;
-    --ink-soft: #b3bfcf;
-    --line: #8db4dd;
-    --sleeper: #2a3b55;
-    --red: #ff8a80;
-    --red-dim: #3a2a33;
-    --green: #6fdca4;
-    --green-lamp: #4fd08a;
-    --amber: #f5c46b;
-    --amber-ground: #2d2616;
-    --focus: #f5c46b;
-    --code-ground: #1b2b44;
-  }
 }
 
 *,
@@ -79,7 +67,7 @@ body {
 
 h1, h2, h3, dt, .wordmark, nav, .button, .badge, .lamp-marker {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h2 {
@@ -147,16 +135,12 @@ pre code { background: none; padding: 0; font-size: 1em; overflow-wrap: normal; 
 .header-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
 }
-.wordmark {
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 1.35rem;
-  letter-spacing: 0.01em;
-}
+.wordmark { display: inline-block; line-height: 0; }
+.wordmark img { height: 2.25rem; width: auto; display: block; }
 nav ul {
   list-style: none;
   margin: 0;
@@ -177,13 +161,19 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 /* Hero */
 
 .hero { padding-top: clamp(1.5rem, 5vw, 4rem); }
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+  margin: 0 0 1.75rem;
+}
+.hero-mark { width: clamp(4.5rem, 2.5rem + 10vw, 10rem); height: auto; flex: none; }
 .hero h1 {
   font-family: var(--display-condensed);
-  font-stretch: condensed;
-  font-size: clamp(4.5rem, 3rem + 13vw, 12rem);
-  line-height: 0.82;
+  font-size: clamp(3.5rem, 2rem + 9vw, 8.5rem);
+  line-height: 0.95;
   letter-spacing: -0.02em;
-  margin: 0 0 1.5rem;
+  margin: 0;
 }
 .lede {
   font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
@@ -203,8 +193,8 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
   line-height: 1.2;
 }
 .button:hover { background: var(--surface); }
-.button.primary { background: var(--ink); color: var(--ground); }
-.button.primary:hover { background: var(--line); border-color: var(--line); }
+.button.primary { background: var(--action); border-color: var(--action); color: var(--ink); }
+.button.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
 
 .track-figure {
   margin: clamp(1.5rem, 4vw, 3rem) auto 0;
@@ -235,10 +225,8 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 @keyframes lamp-off { from { opacity: 1; } to { opacity: 0.2; } }
 @keyframes lamp-on { from { opacity: 0.2; } to { opacity: 1; } }
 
-@media (prefers-color-scheme: dark) {
-  .head { fill: #071019; stroke: var(--sleeper); stroke-width: 2; }
-  .lamp-red { fill: #ff6b5e; }
-}
+.head { fill: #111212; stroke: var(--sleeper); stroke-width: 2; }
+.lamp-red { fill: #ff6b5e; }
 
 /* Under ~640px the diagram's labels would be too small to read; the flow section says the same in words. */
 @media (max-width: 40rem) {

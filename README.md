@@ -1,7 +1,9 @@
 # botjuice-site
 
 The landing page for botjuice: one `index.html`, one `style.css`, no build step,
-no JavaScript, no external fonts or trackers.
+no JavaScript, no trackers. The logo and favicons are the botjuice brand
+assets; the three fonts (Fraunces, Source Sans 3, JetBrains Mono, all OFL) are
+self-hosted in `fonts/`.
 
 ## Preview locally
 

@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>botjuice: guardrails and a done-gate for Claude Code agents</title>
   <meta name="description" content="botjuice is a Claude Code plugin and CLI that keeps coding agents in their own worktrees and lets nothing reach main until your checks and your repo's own tests pass. Runs locally. MIT licensed.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef2f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1a2a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#232425">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="botjuice">
@@ -15,9 +14,12 @@
   <meta property="og:description" content="Each task in its own worktree, destructive commands refused, and nothing reaches main until your checks and your repo's own tests pass. A local Claude Code plugin and CLI.">
   <link rel="canonical" href="https://botjuice.dev/">
   <meta property="og:url" content="https://botjuice.dev/">
+  <meta property="og:image" content="https://botjuice.dev/icon-512.png">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='1' width='18' height='30' rx='9' fill='%2315233a'/%3E%3Ccircle cx='16' cy='10' r='5' fill='%23533a3a'/%3E%3Ccircle cx='16' cy='22' r='5' fill='%2336d17f'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,7 +27,7 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="wordmark" href="#top" aria-label="botjuice, back to top">botjuice</a>
+      <a class="wordmark" href="#top" aria-label="botjuice, back to top"><img src="logo-lockup.svg" alt="botjuice" width="117" height="36"></a>
       <nav aria-label="Sections">
         <ul>
           <li><a href="#what">What it does</a></li>
@@ -40,7 +42,10 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        <h1 id="hero-title">botjuice</h1>
+        <div class="hero-title">
+          <img class="hero-mark" src="logo-mark.svg" alt="" width="96" height="96">
+          <h1 id="hero-title">botjuice</h1>
+        </div>
         <p class="lede">A Claude Code plugin and command-line tool that makes coding agents work safely and finish properly: each task runs in its own worktree, and nothing reaches main until your checks pass.</p>
         <p class="actions">
           <a class="button primary" href="#install">Install botjuice</a>
