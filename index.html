@@ -56,7 +56,7 @@
       <figure class="track-figure">
         <svg class="track" viewBox="0 0 960 240" role="img" aria-labelledby="track-title track-desc">
           <title id="track-title">A task's route to main</title>
-          <desc id="track-desc">A railway-style diagram. Work leaves the main line onto a siding, the worktree. On the siding the checks are agreed and locked, then the agent works. A signal before the junction stays red until the checks pass, then turns green, and the work joins main once the repo's gates pass.</desc>
+          <desc id="track-desc">A railway-style diagram. Work leaves the main line onto a siding, the worktree. On the siding the checks are agreed, then the agent works. A signal before the junction stays red until the checks pass, then turns green, and the work joins main once the repo's gates pass.</desc>
 
           <path class="sleepers" d="M0 190 H960" />
           <path class="sleepers" d="M120 190 C200 190 200 80 280 80 H660 C740 80 740 190 820 190" />
@@ -65,7 +65,7 @@
 
           <g class="station">
             <circle cx="350" cy="80" r="7" />
-            <text x="350" y="118" text-anchor="middle">checks agreed, locked</text>
+            <text x="350" y="118" text-anchor="middle">checks agreed</text>
           </g>
           <g class="station">
             <circle cx="520" cy="80" r="7" />
@@ -130,8 +130,8 @@
             <p>Bugs, swallowed errors and security slips are cheapest to stop before they're committed. A git pre-commit hook runs a focused set of checks on what you commit and blocks commits straight to main. Because git runs it, it holds for every agent and for you, not only for Claude Code.</p>
           </li>
           <li class="is-new">
-            <h3>Checks you agree on, locked before work starts <span class="badge">New</span></h3>
-            <p>An agent can declare victory early, or quietly weaken the test that proves it wrong. Before work starts, you agree the checks the task must pass and confirm them yourself. Each is proven to fail first, a change to any of them afterwards fails the task, and the agent can't stop until every check passes. Recipes package this for common jobs: fix a bug, fix a flaky test, upgrade a dependency, refactor safely.</p>
+            <h3>Checks you agree on before work starts <span class="badge">New</span></h3>
+            <p>An agent can declare victory early, or quietly weaken the test that proves it wrong. When you want certainty on a task, the agent proposes checks and you approve them on a question card in Claude Code. Checks for new behavior are shown to fail first, and changing the files they rely on fails the task. While a quick check fails, the agent is sent back to work; if it gets stuck it may stop and tell you, but the work can't be delivered until every check passes.</p>
           </li>
           <li>
             <h3>Fits your stack and your machine</h3>
@@ -153,7 +153,7 @@
           <li>
             <span class="lamp-marker" aria-hidden="true">1</span>
             <h3>Agree the checks</h3>
-            <p>Before any code changes, you settle what done means: checks that fail now and must pass at the end, and the tests that already pass and must keep passing. You confirm them, and they're locked.</p>
+            <p>For a task that needs it, you settle what done means first: checks that fail now and must pass at the end, and ones that already pass and must keep passing. You approve them on a card, and only you can change them. Skip this step and botjuice asks for nothing extra.</p>
           </li>
           <li>
             <span class="lamp-marker" aria-hidden="true">2</span>
@@ -163,7 +163,7 @@
           <li>
             <span class="lamp-marker" aria-hidden="true">3</span>
             <h3>Done means the checks pass</h3>
-            <p>When the agent tries to stop, the checks run. If one fails, the agent is told what failed and keeps working.</p>
+            <p>When the agent tries to stop, the quick checks run. If one fails, the agent is told what failed and keeps working. Slower checks run at delivery.</p>
           </li>
           <li class="clear">
             <span class="lamp-marker" aria-hidden="true">4</span>
