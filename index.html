@@ -153,7 +153,7 @@
           <li>
             <span class="lamp-marker" aria-hidden="true">1</span>
             <h3>Agree the checks</h3>
-            <p>For a task that needs it, you settle what done means first: checks that fail now and must pass at the end, and ones that already pass and must keep passing. You approve them on a card, and only you can change them. Skip this step and botjuice asks for nothing extra.</p>
+            <p>For a task that needs it, you settle what done means first: checks that fail now and must pass at the end, and ones that already pass and must keep passing. You approve them on a card, and the agent has to ask you again to change one. Skip this step and nothing extra runs.</p>
           </li>
           <li>
             <span class="lamp-marker" aria-hidden="true">2</span>
@@ -216,7 +216,7 @@
           <dd>Partly. The plugin's guards are Claude Code hooks, which Codex, Gemini, Copilot and Cursor don't run. For those agents the git pre-commit hook and CI are what holds: main still can't be committed to directly.</dd>
 
           <dt>Can I switch parts off?</dt>
-          <dd>Yes. Every guard is an option under <kbd>/plugin</kbd>, then botjuice, then Configure. The worktree guard, the destructive-command blocks, the git config guard and agent isolation start on; the delivery-lane check is on only in repos set up with the bootstrap; the session briefing starts off. The bootstrap itself is optional.</dd>
+          <dd>Yes. Every guard is an option under <kbd>/plugin</kbd>, then botjuice, then Configure. The worktree guard, the destructive-command blocks, the git config guard, agent isolation and agreed checks start on, though agreed checks do nothing until you approve some; the delivery-lane check is on only in repos set up with the bootstrap; the session briefing starts off. The bootstrap itself is optional.</dd>
 
           <dt>What's the license?</dt>
           <dd>MIT.</dd>
